@@ -5,6 +5,7 @@
 
 **Repo:** <https://github.com/afei8732-hub/skyscout>
 **Video:** <https://youtu.be/hAomJpkcUsA> (2:12, public)
+**Devpost:** <https://devpost.com/software/skyscout-kqousd> (submitted)
 **Working project:** judge-accessible build — clone the repo and follow the two-command Quick start; the app runs entirely on `127.0.0.1` with the official GRID data.
 
 ---
