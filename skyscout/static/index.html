@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyScout — Cloud9 tactical dossier</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 29 27H21L16 15 11 27H3Z' fill='%2338bdf8'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#2f6bff"/>
+      </linearGradient></defs>
+      <path d="M16 2 29 27H21L16 15 11 27H3Z" fill="url(#lg)"/>
+      <circle cx="16" cy="23" r="2.2" fill="#e9effa"/>
+    </svg>
+    <div><b>SKYSCOUT</b><span>Cloud9 tactical dossier</span></div>
+  </div>
+  <div class="coverage" id="coverage"></div>
+  <div class="spacer"></div>
+  <div class="live"><i></i>Local · 127.0.0.1</div>
+</header>
+
+<div class="shell">
+  <aside class="rail">
+    <section class="card">
+      <div class="card-h"><h3>Scouting target</h3></div>
+      <div class="card-b">
+        <div class="field"><label for="team">Opponent</label><select id="team"></select></div>
+        <div class="field"><label for="map">Map</label><select id="map"></select></div>
+        <div class="field"><label>Side</label>
+          <div class="seg" id="side">
+            <button type="button" data-v="defender" class="on">Defence</button>
+            <button type="button" data-v="attacker">Attack</button>
+          </div>
+        </div>
+        <div class="field"><label for="event">Event</label><select id="event"></select></div>
+        <div class="field"><label for="patch">Patch</label><select id="patch"></select></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h3>Utility filter</h3><span class="conf" id="filterConf"></span></div>
+      <div class="card-b">
+        <div class="field"><label for="player">Player</label><select id="player"></select></div>
+        <div class="field"><label for="agent">Agent</label><select id="agent"></select></div>
+        <div class="field"><label for="ability">Ability</label><select id="ability"></select></div>
+        <div class="field"><label>Round phase</label>
+          <div class="chips" id="phase">
+            <button type="button" class="chip on" data-v="">All</button>
+            <button type="button" class="chip" data-v="early">Early 0–30s</button>
+            <button type="button" class="chip" data-v="mid">Mid 30–70s</button>
+            <button type="button" class="chip" data-v="late">Late 70s+</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card samplebox">
+      <div class="card-h" style="padding:0 0 4px"><h3>Sample</h3><span class="conf" id="sampleConf"><i></i><span>—</span></span></div>
+      <div class="big" id="sampleRounds">—</div>
+      <div class="row"><span>rounds in scope</span><span id="sampleCasts">—</span></div>
+      <div class="row"><span>ability casts</span><span id="sampleHint">—</span></div>
+    </section>
+  </aside>
+
+  <main class="main">
+    <nav class="tabs" id="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="dossier" class="on">Dossier</button>
+      <button type="button" role="tab" data-tab="utility">Utility map</button>
+      <button type="button" role="tab" data-tab="setups">Setups</button>
+      <button type="button" role="tab" data-tab="operator">Operator</button>
+      <button type="button" role="tab" data-tab="compare">Compare C9</button>
+    </nav>
+    <div id="view" class="view"><div class="loading">Loading</div></div>
+    <div class="footer">
+      SkyScout is an independent hackathon project. Match data is <b>official esports data from GRID</b>,
+      used under the Sky's The Limit 2026 licence and never redistributed. Map canvases are schematics inferred
+      from in-game positions — no Riot Games art is used. All processing is local; nothing leaves this machine.
+    </div>
+  </main>
+</div>
+<div class="tip" id="tip" role="status"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
