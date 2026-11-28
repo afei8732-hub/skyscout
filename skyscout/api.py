@@ -84,6 +84,13 @@ def options(map_name: str = Query(..., alias="map"), team_id: str | None = None,
                                                player_id=player_id, event=event, patch=patch))
 
 
+@app.get("/api/personnel")
+def personnel(map_name: str = Query(..., alias="map"), team_id: str | None = None,
+              side: str | None = None, event: str | None = None, patch: str | None = None):
+    return analytics.personnel(analytics.Filters(map=map_name, team_id=team_id, side=side,
+                                                 event=event, patch=patch))
+
+
 @app.get("/api/setups")
 def setups(map_name: str = Query(..., alias="map"), team_id: str | None = None, side: str | None = None,
            player_id: str | None = None, agent: str | None = None,

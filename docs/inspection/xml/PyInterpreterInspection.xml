@@ -1,0 +1,254 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/tests/test_zones.py</file>
+  <line>1</line>
+  <module>cloud9-2026</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/test_zones.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>&quot;&quot;&quot;Site derivation must be driven by real plants, labelled by map anchors.&quot;&quot;&quot; from skyscout import d...</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>2498</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/skyscout/zones.py</file>
+  <line>1</line>
+  <module>cloud9-2026</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/skyscout/zones.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>&quot;&quot;&quot;Derive map sites, spawns and tactical zones from the data itself. No Riot map art or hand-digiti...</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>7938</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/skyscout/config.py</file>
+  <line>1</line>
+  <module>cloud9-2026</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/skyscout/config.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>&quot;&quot;&quot;Configuration and paths for SkyScout. The GRID data is proprietary and must never be copied into...</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>3708</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/skyscout/brief.py</file>
+  <line>1</line>
+  <module>cloud9-2026</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/skyscout/brief.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>&quot;&quot;&quot;Rule-based scouting brief. Every sentence is generated from a computed number and carries its sa...</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>11582</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/scripts/make_cards.py</file>
+  <line>1</line>
+  <module>cloud9-2026</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/scripts/make_cards.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>&quot;&quot;&quot;Compose the intro/end card and YouTube thumbnail from the Gemini background.&quot;&quot;&quot; from __future__ i...</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>2832</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/skyscout/ingest.py</file>
+  <line>1</line>
+  <module>cloud9-2026</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/skyscout/ingest.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>&quot;&quot;&quot;Build the SkyScout SQLite database from the official GRID starter data. The GRID data is proprie...</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>24672</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/scripts/finalize_index.py</file>
+  <line>1</line>
+  <module>cloud9-2026</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/scripts/finalize_index.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>&quot;&quot;&quot;Post-ingest cleanup + site rebuild (safe to re-run). - drops rows from invalid feed sessions (ga...</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>2302</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/scripts/record_demo.py</file>
+  <line>1</line>
+  <module>cloud9-2026</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/scripts/record_demo.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>&quot;&quot;&quot;Record a silent 1080p screen walkthrough of SkyScout. This captures the real product (Gemini can...</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>7451</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/skyscout/__main__.py</file>
+  <line>1</line>
+  <module>cloud9-2026</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/skyscout/__main__.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>&quot;&quot;&quot;Entry point: python -m skyscout -&gt; http://127.0.0.1:8760&quot;&quot;&quot; from __future__ import annotations ...</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>836</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/skyscout/__init__.py</file>
+  <line>1</line>
+  <module>cloud9-2026</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/skyscout/__init__.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>&quot;&quot;&quot;SkyScout: tactical scouting cockpit for VALORANT coaches.&quot;&quot;&quot; __version__ = &quot;0.1.0&quot;</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>86</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tests/test_api.py</file>
+  <line>1</line>
+  <module>cloud9-2026</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/test_api.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>from fastapi.testclient import TestClient from skyscout import api as api_module from tests.conftes...</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>2810</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/skyscout/db.py</file>
+  <line>1</line>
+  <module>cloud9-2026</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/skyscout/db.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>&quot;&quot;&quot;SQLite schema and access helpers.&quot;&quot;&quot; from __future__ import annotations import sqlite3 from path...</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>5556</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/skyscout/api.py</file>
+  <line>1</line>
+  <module>cloud9-2026</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/skyscout/api.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>&quot;&quot;&quot;Local FastAPI app. Binds to 127.0.0.1 only.&quot;&quot;&quot; from __future__ import annotations from pathlib i...</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>6985</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/scripts/verify_index.py</file>
+  <line>1</line>
+  <module>cloud9-2026</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/scripts/verify_index.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>&quot;&quot;&quot;Sanity-check the built index against the source coverage. python scripts/verify_index.py &quot;&quot;&quot;...</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>2390</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tests/test_ingest.py</file>
+  <line>1</line>
+  <module>cloud9-2026</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/test_ingest.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>&quot;&quot;&quot;The feed format has traps (round numbers inside full states reset to 1). These tests lock the par...</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>5984</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tests/conftest.py</file>
+  <line>1</line>
+  <module>cloud9-2026</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/conftest.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>import pytest from skyscout import analytics, db TEAM_A = &quot;9001&quot; # scouted opponent TEAM_B = &quot;90...</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>5125</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/scripts/inspection_summary.py</file>
+  <line>1</line>
+  <module>cloud9-2026</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/scripts/inspection_summary.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>&quot;&quot;&quot;Summarise a PyCharm `inspect` output directory into Markdown.&quot;&quot;&quot; from __future__ import annotatio...</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>1743</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/scripts/map_diagnostics.py</file>
+  <line>1</line>
+  <module>cloud9-2026</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/scripts/map_diagnostics.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>&quot;&quot;&quot;Developer tool: render one schematic per map so site letters can be checked. Run after `python -...</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>4531</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/scripts/screenshots.py</file>
+  <line>1</line>
+  <module>cloud9-2026</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/scripts/screenshots.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>&quot;&quot;&quot;Capture product screenshots for the README and Devpost. Requires the app running on 127.0.0.1:87...</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>3744</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tests/test_analytics.py</file>
+  <line>1</line>
+  <module>cloud9-2026</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/test_analytics.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>import pytest from skyscout import analytics, brief from skyscout.analytics import Filters from tes...</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>4478</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/skyscout/analytics.py</file>
+  <line>1</line>
+  <module>cloud9-2026</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/skyscout/analytics.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>&quot;&quot;&quot;Query layer: turns the SQLite index into coach-readable answers. Everything here is deterministi...</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>24863</length>
+</problem>
+</problems>

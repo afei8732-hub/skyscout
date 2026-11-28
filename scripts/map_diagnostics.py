@@ -87,7 +87,7 @@ def main() -> None:
     try:
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
-            browser = p.chromium.launch(executable_path="/usr/bin/chromium")
+            browser = p.chromium.launch(executable_path="/usr/bin/chromium", args=["--no-sandbox"])
             page = browser.new_page(viewport={"width": 1600, "height": 1400})
             page.goto((out / "map-diagnostics.html").as_uri())
             page.screenshot(path=str(out / "map-diagnostics.png"), full_page=True)

@@ -50,7 +50,9 @@ def build(team_id: str, map_name: str, side: str = "defender",
     label = map_label(map_name)
     side_word = "defence" if side == "defender" else "attack"
     zones = heat["zones"]
+    site_totals = heat.get("site_totals", [])
     top_zone = zones[0] if zones else None
+    top_site = site_totals[0] if site_totals else None
     zone_ability = (heat.get("zone_abilities", {}).get(top_zone["zone"], [{}])[0]
                     if top_zone else {})
     rounds = heat["rounds"]
@@ -65,13 +67,22 @@ def build(team_id: str, map_name: str, side: str = "defender",
     if top_zone and rounds:
         ability_txt = ""
         if zone_ability.get("ability"):
-            ability_txt = (f" {zone_ability['ability'].replace('-', ' ')} is the most frequent piece "
-                           f"there ({zone_ability['n']}).")
-        utility.append(_finding(
-            f"{top_zone['pct']}% of their {side_word} utility on {label} lands in {top_zone['zone']} "
-            f"({top_zone['n']} casts over {rounds} rounds).{ability_txt}",
-            top_zone["n"], f"{top_zone['pct']}%",
-        ))
+            ability_txt = (f" The hottest zone is {top_zone['zone']} ({top_zone['pct']}%), where "
+                           f"{zone_ability['ability'].replace('-', ' ')} is the most frequent piece "
+                           f"({zone_ability['n']}).")
+        if top_site:
+            per_site = " / ".join(f"{z['site']} {z['pct']}%" for z in site_totals)
+            utility.append(_finding(
+                f"Across {heat['n']} {side_word} casts on {label}, their utility splits {per_site}. "
+                f"The {top_site['site']} side is the anchor.{ability_txt}",
+                top_site["n"], f"{top_site['pct']}%",
+            ))
+        else:
+            utility.append(_finding(
+                f"{top_zone['pct']}% of their {side_word} utility on {label} lands in {top_zone['zone']} "
+                f"({top_zone['n']} casts over {rounds} rounds).{ability_txt}",
+                top_zone["n"], f"{top_zone['pct']}%",
+            ))
 
     if setup.get("stacks"):
         stack = setup["stacks"][0]
@@ -102,8 +113,12 @@ def build(team_id: str, map_name: str, side: str = "defender",
         ))
         if op["stats"]["win_rate"]:
             wr = op["stats"]["win_rate"]
-            verdict = ("The OP is part of their win condition, not a comfort pick."
-                       if wr["pct"] >= 55 else "The OP is not automatic for them — denying it hurts.")
+            if wr["rounds"] < 20:
+                verdict = "Small sample — treat the win rate as a hint, not a rule."
+            elif wr["pct"] >= 55:
+                verdict = "The OP is part of their win condition, not a comfort pick."
+            else:
+                verdict = "The OP is not automatic for them — denying it hurts."
             operator.append(_finding(
                 f"On those Operator rounds they win {wr['pct']}% ({wr['won']}/{wr['rounds']}). {verdict}",
                 wr["rounds"],
@@ -126,40 +141,64 @@ def build(team_id: str, map_name: str, side: str = "defender",
         ))
 
     counters: list[dict] = []
-    if setup.get("stacks") and setup["stacks"][0]["pct"] >= 35:
+    if (top_site and top_site["pct"] >= 45 and len(site_totals) > 1
+            and top_site["pct"] - min(z["pct"] for z in site_totals) >= 15):
+        weakest = min(site_totals, key=lambda z: z["pct"])
+        counters.append({
+            "title": f"Make them play {weakest['site']}",
+            "text": f"{top_site['pct']}% of their {side_word} utility is invested on the {top_site['site']} side; "
+                    f"only {weakest['pct']}% goes to {weakest['site']}. Overload {top_site['site']} early or force "
+                    f"{weakest['site']} with a fast hit before the rotate.",
+            "n": top_site["n"],
+        })
+    if setup.get("stacks") and setup["stacks"][0]["pct"] >= 25:
         stack = setup["stacks"][0]
         counters.append({
             "title": "Punish the stack",
-            "text": f"They overload {stack['zone']} in {stack['pct']}% of rounds. Force the opposite site "
-                    f"early and take the 5v4 before the rotate lands.",
+            "text": f"They put 3+ players in {stack['zone']} in {stack['pct']}% of rounds. Force the opposite "
+                    f"site early and take the 5v4 before the rotate lands.",
             "n": stack["n"],
         })
-    if op_rounds and setup_rounds and op_rounds / max(setup_rounds, 1) >= 0.25:
+    if op_rounds and setup_rounds and op_rounds / max(setup_rounds, 1) >= 0.10:
         hold_zone = (op.get("hold_zones") or [{}])[0].get("zone", "their OP angle")
         counters.append({
             "title": "Break the Operator",
             "text": f"Smoke or flash {hold_zone} before crossing; their OP kills come from a median "
-                    f"{op['stats']['median_kill_distance']} units. Deny the long angle and their eco falls apart.",
+                    f"{op['stats']['median_kill_distance_m']} m. Deny the long angle and their eco falls apart.",
             "n": op["stats"]["op_kills"],
         })
     if attack.get("sites"):
         best = attack["sites"][0]
         if best["pct"] >= 50:
-            weakest = min(attack["sites"], key=lambda s: s["won_pct"])
+            weakest = min(attack["sites"], key=lambda z: z["won_pct"])
             counters.append({
                 "title": "Bias the retake",
                 "text": f"{best['pct']}% of their plants go {best['site']}. Pre-place the retake and let them "
                         f"have {weakest['site']} ({weakest['won_pct']}% conversion).",
                 "n": attack["total"],
             })
-    if top_zone and top_zone["pct"] >= 40:
-        others = [z for z in zones if z["zone"] != top_zone["zone"]][:1]
-        other_txt = f" Their next setup is {others[0]['zone']} ({others[0]['pct']}%)." if others else ""
+    if top_zone and top_zone["pct"] >= 15:
+        ability = zone_ability.get("ability", "setup utility").replace("-", " ")
         counters.append({
-            "title": "Bait the setup",
+            "title": f"Bait the {ability}",
             "text": f"{top_zone['pct']}% of their utility funnels into {top_zone['zone']}. Show presence, bait the "
-                    f"{zone_ability.get('ability', 'setup utility').replace('-', ' ')}, then re-hit.{other_txt}",
+                    f"{ability}, then re-hit the same site once it is spent.",
             "n": top_zone["n"],
+        })
+    if len(counters) < 3 and heat.get("abilities"):
+        ability = heat["abilities"][0]["key"].replace("-", " ")
+        counters.append({
+            "title": f"Deny {ability}",
+            "text": f"{ability} is their most-used piece on this map and side ({heat['abilities'][0]['n']} casts). "
+                    f"Break the setup that depends on it and their entries get much slower.",
+            "n": heat["abilities"][0]["n"],
+        })
+    if len(counters) < 3 and top_zone:
+        counters.append({
+            "title": "Play the data, not the highlight",
+            "text": f"The sample on {label} {side_word} is {rounds} rounds. Treat {top_zone['zone']} as a prior, "
+                    f"confirm it on film, and keep the first two rounds of the series as a live test.",
+            "n": rounds,
         })
     if not counters:
         counters.append({
@@ -167,9 +206,15 @@ def build(team_id: str, map_name: str, side: str = "defender",
             "text": "Sample is thin on this map and side. Treat the heatmap as a prior and confirm with film.",
             "n": rounds,
         })
+    counters = counters[:4]
 
-    headline = (f"{team} on {label} {side_word}: {top_zone['zone']} is the anchor."
-                if top_zone else f"{team} on {label}: not enough {side_word} data yet.")
+    if top_site and top_zone:
+        headline = (f"{team} on {label} {side_word}: the {top_site['site']} side takes "
+                    f"{top_site['pct']}% of their utility.")
+    elif top_zone:
+        headline = f"{team} on {label} {side_word}: {top_zone['zone']} is the anchor."
+    else:
+        headline = f"{team} on {label}: not enough {side_word} data yet."
     top_player = heat["players"][0] if heat["players"] else None
     summary = (
         f"{rounds} {side_word} rounds, {heat['n']} ability casts. "
@@ -191,7 +236,8 @@ def build(team_id: str, map_name: str, side: str = "defender",
         "filters": {"event": event, "patch": patch},
         "headline": headline,
         "summary": summary,
-        "sample": {"rounds": rounds, "casts": heat["n"], "setup_rounds": setup_rounds},
+        "sample": {"rounds": rounds, "casts": heat["n"], "setup_rounds": setup_rounds,
+                   "op_rounds": op_rounds, "op_kills": op["stats"]["op_kills"]},
         "sections": [s for s in sections if s["findings"]],
         "findings": utility + shape + operator + attack_findings + tempo_findings,
         "counters": counters,

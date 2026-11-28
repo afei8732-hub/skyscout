@@ -57,6 +57,7 @@ def read_csv(path: Path) -> list[dict]:
 # --------------------------------------------------------------------------- #
 # per-series parsing (runs in worker processes)
 # --------------------------------------------------------------------------- #
+# noinspection PyClassHasNoInit
 @dataclass
 class SeriesResult:
     series_id: str
@@ -395,6 +396,8 @@ def build(limit: int | None = None, workers: int | None = None, fresh: bool = Fa
              if g["title"] == "val" and g["series_id"] in series_ids
              and (g.get("session_valid") or "True").lower() == "true"]
     valid_game_ids = {g["game_id"] for g in games}
+    valid_series_ids = {g["series_id"] for g in games}
+    series_rows = [r for r in series_rows if r["series_id"] in valid_series_ids]
 
     rosters = [r for r in read_csv(DATA_DIR / "meta" / "rosters.csv")
                if r["title"] == "val" and r["game_id"] in valid_game_ids]

@@ -23,22 +23,23 @@ git clone --filter=blob:none --sparse \
 export STL_DATA_DIR=../stl-hackathon-2026-grid-starter
 python -m skyscout.ingest          # 约 10–15 分钟，8 核
 python -m skyscout                 # http://127.0.0.1:8760
-pytest -q                          # 22 passed
+pytest -q                          # 27 passed
 ```
 确认：首页能选 Sentinels → Lotus → Defence，Dossier 有数字和 heatmap。
 
 ## 3. 用 PyCharm 打开一次（Tooling 证据）
 1. PyCharm 打开本目录，信任项目；确认右下角解释器是 `.venv`。
 2. Run 配置里应能看到 `SkyScout ingest` / `SkyScout server` / `Tests`（已提交在 `.idea/runConfigurations`）。
-3. 跑一次 **Tests** 配置，确认 22 passed。
+3. 跑一次 **Tests** 配置，确认 27 passed。
 4. 可选：`Code → Inspect Code` 跑一遍，把新问题修掉或忽略。把截图放进 `docs/`（可选）。
 
 ## 4. 录屏 + 配音（按 VIDEO_SCRIPT.md）
 1. 1920×1080，浏览器 100%，只开 SkyScout 一个标签页；先点一遍所有标签页预热缓存，避免录制时转圈。
-2. 用 OBS/系统录屏录 2:30–2:50；按脚本念英文旁白（或先录屏，后期配音）。
+2. 用 OBS/系统录屏录 2:20–2:45；按脚本念英文旁白（或先录屏，后期配音）。
 3. 不要用有版权的音乐/比赛画面；不要出现 Riot/Cloud9 官方 logo。项目界面本身可以录。
-4. 导出 MP4，上传 YouTube：标题 `SkyScout — VALORANT tactical dossier (Cloud9 x JetBrains hackathon)`，可见性 **Public**（规则要求公开可见）。
-5. 视频必须 < 3:00；建议 2:45。
+4. 参考素材：`var/media/skyscout-demo-draft.mp4`（2:06 静音走查 + Gemini 图片头/片尾）、`docs/media/endcard.png`、`docs/media/thumbnail.png`（YouTube 缩略图）。可直接用它当画面轨，配 `VIDEO_SCRIPT.md` 旁白；也可自己重录。
+5. 导出 MP4，上传 YouTube：标题 `SkyScout — VALORANT tactical dossier (Cloud9 x JetBrains hackathon)`，可见性 **Public**（规则要求公开可见）。
+6. 视频必须 < 3:00；建议 2:20–2:45。
 
 ## 5. 建 GitHub 仓库并推送（你自己做）
 ```bash

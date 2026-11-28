@@ -145,11 +145,14 @@ select option { background: #0b1220; }
 .grid { display: grid; gap: 14px; }
 .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.masonry { column-count: 2; column-gap: 14px; }
+.masonry > .card { break-inside: avoid; margin: 0 0 14px; display: inline-block; width: 100%; }
 .grid.map { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
 @media (max-width: 1180px) {
   .shell { grid-template-columns: 1fr; }
   .rail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid.map, .grid.two, .grid.three { grid-template-columns: 1fr; }
+  .masonry { column-count: 1; }
 }
 
 .panel { padding: 16px; }
@@ -162,6 +165,8 @@ select option { background: #0b1220; }
 .finding .meta { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 10.5px; color: var(--dim); letter-spacing: .07em; text-transform: uppercase; }
 .finding .meta .conf { font-size: 10px; }
 
+.callsheet { display: flex; flex-wrap: wrap; gap: 12px; }
+.callsheet .counter { flex: 1 1 260px; }
 .counter { position: relative; padding: 16px; border: 1px solid rgba(56, 189, 248, .22); border-radius: 12px; background: linear-gradient(160deg, rgba(56, 189, 248, .09), rgba(47, 107, 255, .03)); }
 .counter .num { font: 700 11px ui-monospace, monospace; color: var(--sky); letter-spacing: .12em; }
 .counter h4 { margin: 6px 0 6px; font-size: 15px; }
@@ -177,8 +182,8 @@ select option { background: #0b1220; }
 .bars { display: flex; flex-direction: column; gap: 9px; }
 .bar { display: grid; grid-template-columns: 104px minmax(0, 1fr) 54px; gap: 9px; align-items: center; }
 .bar .name { font-size: 12px; color: #c5d2e4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bar .track { height: 7px; background: rgba(255, 255, 255, .05); border-radius: 99px; overflow: hidden; }
-.bar .fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #2f6bff, #38bdf8); transition: width .4s ease; }
+.bar .track { display: block; height: 8px; background: rgba(255, 255, 255, .06); border-radius: 99px; overflow: hidden; }
+.bar .fill { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #2f6bff, #38bdf8); transition: width .4s ease; }
 .bar .val { font: 11.5px ui-monospace, monospace; color: var(--muted); text-align: right; }
 .bar.warm .fill { background: linear-gradient(90deg, #f5b944, #ff7a45); }
 .bar.cool .fill { background: linear-gradient(90deg, #3ddc97, #38bdf8); }
@@ -190,8 +195,8 @@ select option { background: #0b1220; }
 .timeline text { fill: var(--dim); font-size: 9px; }
 
 /* ---------------------------------------------------------------- map */
-.mapwrap { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #070c15; }
-.mapwrap svg { display: block; width: 100%; height: auto; }
+.mapwrap { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #070c15; display: flex; align-items: center; justify-content: center; }
+.mapwrap svg { display: block; width: 100%; height: clamp(380px, 62vh, 720px); }
 .mapwrap .caption {
   position: absolute; left: 12px; bottom: 10px; font-size: 10px; letter-spacing: .06em;
   color: rgba(180, 200, 225, .5); background: rgba(6, 9, 16, .6); padding: 3px 8px; border-radius: 6px;
@@ -244,3 +249,16 @@ select option { background: #0b1220; }
   .hero h1, .finding p, .counter p { color: #111; }
   .grid.two { grid-template-columns: 1fr 1fr; }
 }
+
+/* ---------------------------------------------------------------- table */
+.tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.tbl th {
+  text-align: left; font-size: 9.5px; letter-spacing: .13em; text-transform: uppercase;
+  color: var(--dim); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--line);
+}
+.tbl td { padding: 9px 8px; border-bottom: 1px solid var(--line-soft); color: #c9d6e8; }
+.tbl tr:last-child td { border-bottom: 0; }
+.tbl td.num { font-family: ui-monospace, monospace; color: var(--muted); }
+.tbl .who { font-weight: 600; color: var(--text); }
+.tbl .ag { display: inline-flex; align-items: center; gap: 6px; }
+.tbl .ag i { width: 7px; height: 7px; border-radius: 2px; }

@@ -1,0 +1,42 @@
+== coverage ==
+  series         817
+  games        1,983
+  rounds      40,624
+  setups     406,230
+  kills      284,102
+  casts    1,337,293
+  sites           28
+  teams          160
+  maps            13
+
+== integrity ==
+  casts without map                 0
+  casts without round               0
+  kills without weapon         10,489
+  rounds without sides              1
+  games without mapinfo             0
+
+== sites vs anchors ==
+  abyss      plants=  786  anchored
+  ascent     plants= 2320  anchored
+  bind       plants= 1636  anchored
+  breeze     plants= 1010  anchored
+  corrode    plants= 1141  anchored
+  fracture   plants= 1245  anchored
+  haven      plants= 5732  anchored
+  icebox     plants= 1548  anchored
+  lotus      plants= 4862  anchored
+  pearl      plants= 2458  anchored
+  split      plants= 2994  anchored
+  summit     plants=   48  anchored
+  sunset     plants= 1922  anchored
+
+== sample sizes (top 8 team/map/side) ==
+  MIBR (2)               haven    attacker  casts=  4299 rounds=225
+  Fusion X               haven    attacker  casts=  4208 rounds=222
+  Team Liquid Visa       haven    attacker  casts=  4046 rounds=228
+  Team Liquid Visa       split    defender  casts=  3799 rounds=218
+  Fusion X               haven    defender  casts=  3697 rounds=214
+  Team Liquid Visa       split    attacker  casts=  3648 rounds=196
+  Leviatan               haven    attacker  casts=  3414 rounds=187
+  Leviatan               lotus    defender  casts=  3338 rounds=188

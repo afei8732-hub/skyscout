@@ -92,7 +92,9 @@ async function init() {
   $("#patch").innerHTML = `<option value="">All patches</option>` +
     (boot.patches || []).map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
 
-  const preferred = opponents.slice().sort((a, b) => b.games - a.games)[0] || teams[0];
+  const vct = ["Sentinels", "MIBR (1)", "NRG", "100 Thieves", "G2 Esports", "LOUD (1)", "FURIA", "Leviatan", "Evil Geniuses"];
+  const preferred = opponents.find((t) => vct.includes(t.name)) ||
+    opponents.slice().sort((a, b) => b.games - a.games)[0] || teams[0];
   state.team = preferred.team_id;
 
   bindControls();
@@ -230,7 +232,9 @@ function confBadge(level, n) {
 }
 function setSample(rounds, casts, confidence, label = "ability casts") {
   $("#sampleRounds").textContent = rounds == null ? "—" : Number(rounds).toLocaleString();
-  $("#sampleCasts").textContent = casts == null ? "—" : `${Number(casts).toLocaleString()} ${label}`;
+  $("#sampleCastsLabel").textContent = label;
+  $("#sampleCasts").textContent = casts == null ? "—" : Number(casts).toLocaleString();
+  $("#sampleHint").textContent = confidence || "—";
   const badge = $("#sampleConf");
   badge.className = `conf ${confidence || "low"}`;
   badge.innerHTML = `<i></i><span>${esc(confidence || "—")} confidence</span>`;
@@ -429,7 +433,10 @@ function hero(teamName, mapLabel, side, kicker, headline, summary, actions = tru
 }
 
 async function renderDossier(token) {
-  const data = await api("/api/brief", baseParams());
+  const [data, crew] = await Promise.all([
+    api("/api/brief", baseParams()),
+    api("/api/personnel", baseParams()),
+  ]);
   if (token !== renderToken) return;
   setSample(data.sample.rounds, data.sample.casts, data.confidence);
   const team = data.team.name, mapLabel = data.map_label;
@@ -459,12 +466,12 @@ async function renderDossier(token) {
     <div class="grid three" style="margin-bottom:14px">
       ${statTile("Rounds analysed", data.sample.rounds ?? 0, `${sideWord} side`)}
       ${statTile("Utility casts", Number(data.sample.casts || 0).toLocaleString(), "with exact position")}
-      ${statTile("Signature zone", topZone ? `${topZone.pct}%` : "—", topZone ? topZone.zone : "no data")}
+      ${statTile("OP rounds", data.sample.op_rounds ?? 0, `${data.sample.op_kills ?? 0} Operator kills`)}
     </div>
-    <div class="grid two" style="margin-bottom:14px">${sections}</div>
+    <div class="masonry" style="margin-bottom:14px">${sections}</div>
     <div class="card panel" style="margin-bottom:14px">
       <h2>Counter call sheet <span class="n">what we do about it</span></h2>
-      <div class="grid three">${counters}</div>
+      <div class="callsheet">${counters}</div>
     </div>
     <div class="grid two">
       <section class="card panel"><h2>Where their utility lands</h2>${zoneBars(zones)}</section>
@@ -479,7 +486,21 @@ async function renderDossier(token) {
         <div class="agentpool">${(overview && overview.agents || []).slice(0, 10).map((a) =>
           `<span class="agentpill"><i style="background:${agentColor(a.key)}"></i>${esc(a.key)} <b>${a.n}</b></span>`).join("") || "<span class='k'>No data</span>"}</div>
       </section>
-    </div>`;
+    </div>
+    <section class="card panel" style="margin-top:14px">
+      <h2>Personnel <span class="n">who does what, on this map and side</span></h2>
+      ${(crew && crew.length) ? `<table class="tbl">
+        <thead><tr><th>Player</th><th>Main agent</th><th>Utility concentrates in</th><th>Share</th><th>OP rounds</th><th>OP hold</th></tr></thead>
+        <tbody>${crew.map((p) => `<tr>
+          <td class="who">${esc(p.name)}</td>
+          <td><span class="ag"><i style="background:${agentColor(p.agent)}"></i>${esc(p.agent || "—")}</span></td>
+          <td>${esc(p.zone || "—")}</td>
+          <td class="num">${p.zone_pct}%</td>
+          <td class="num">${p.op_rounds}</td>
+          <td>${esc(p.op_zone || "—")}</td>
+        </tr>`).join("")}</tbody>
+      </table>` : `<div class="empty" style="padding:18px">No personnel sample in this slice.</div>`}
+    </section>`;
 }
 
 async function renderUtility(token) {
@@ -492,13 +513,14 @@ async function renderUtility(token) {
     return;
   }
   const topZone = (data.zones || [])[0];
+  const topSite = (data.site_totals || [])[0];
   $("#view").innerHTML = `
     ${hero("", data.label, state.side, `Utility map · ${data.label} · ${state.side === "defender" ? "defence" : "attack"}`,
-      `${topZone ? topZone.zone : "—"} takes ${topZone ? topZone.pct : 0}% of their utility`,
-      `${Number(data.n).toLocaleString()} positioned casts over ${data.rounds} rounds. Every dot on the map is a real ability cast, not an estimate.`)}
+      topSite ? `The ${topSite.site} side takes ${topSite.pct}% of their utility` : `${topZone ? topZone.zone : "—"} takes ${topZone ? topZone.pct : 0}% of their utility`,
+      `${Number(data.n).toLocaleString()} positioned casts over ${data.rounds} rounds. Every cell is a real cast, not an estimate.`, false)}
     <div class="grid three" style="margin-bottom:14px">
       ${statTile("Casts", Number(data.n).toLocaleString(), `${data.rounds} rounds`)}
-      ${statTile("Top zone", topZone ? `${topZone.pct}%` : "—", topZone ? topZone.zone : "—")}
+      ${statTile("Hottest zone", topZone ? `${topZone.pct}%` : "—", topZone ? topZone.zone : "—")}
       ${statTile("Confidence", data.confidence, `n=${data.n}`)}
     </div>
     <div class="grid map">
@@ -520,7 +542,7 @@ function playerName(id) {
 async function renderSetups(token) {
   const data = await api("/api/setups", utilityParams());
   if (token !== renderToken) return;
-  setSample(data.rounds, data.n, data.confidence);
+  setSample(data.rounds, data.n, data.confidence, "player positions");
   if (!data.n) {
     $("#view").innerHTML = hero("", data.label, state.side, "Buy-end setups", `${data.label}: no setups in this slice`,
       "Loosen the filters or pick another map.", false) + emptyState("Try clearing player, agent or phase.");
@@ -530,7 +552,7 @@ async function renderSetups(token) {
   $("#view").innerHTML = `
     ${hero("", data.label, state.side, `Buy-end setups · ${data.label} · ${state.side === "defender" ? "defence" : "attack"}`,
       `${Number(data.n).toLocaleString()} player positions at the end of buy time`,
-      `${data.rounds} rounds. This is where they actually stand when the barriers drop — the shape behind the utility.`)}
+      `${data.rounds} rounds. This is where they actually stand when the barriers drop — the shape behind the utility.`, false)}
     <div class="grid map">
       ${buildMap(data)}
       <div class="grid" style="gap:14px">
@@ -542,18 +564,18 @@ async function renderSetups(token) {
 }
 
 async function renderOperator(token) {
-  const data = await api("/api/operator", baseParams());
+  const data = await api("/api/operator", { ...baseParams(), player_id: state.player });
   if (token !== renderToken) return;
   const s = data.stats;
   setSample(s.op_rounds, s.op_kills, data.confidence, "OP kills");
   $("#view").innerHTML = `
     ${hero("", data.label, state.side, `Operator profiler · ${data.label} · ${state.side === "defender" ? "defence" : "attack"}`,
       `${s.op_rounds} Operator rounds, ${s.op_kills} OP kills`,
-      "Red lines are actual Operator kill sightlines: the shooter's position to the victim's. Hover any line for the player and round.")}
+      "Red lines are actual Operator kill sightlines: the shooter's position to the victim's. Hover any line for the player and round.", false)}
     <div class="grid three" style="margin-bottom:14px">
       ${statTile("OP rounds", s.op_rounds, "rounds with an Operator bought")}
       ${statTile("OP kills", s.op_kills, `${s.kills_per_op_round} per OP round`)}
-      ${statTile("Median kill range", s.median_kill_distance ?? "—", "world units")}
+      ${statTile("Median kill range", s.median_kill_distance_m != null ? `${s.median_kill_distance_m} m` : "—", "shooter to victim")}
     </div>
     <div class="grid map">
       ${buildMap({ ...data, points: data.holds.map((h) => ({ ...h, w: "Operator", op: 1 })) })}
@@ -575,6 +597,7 @@ async function renderCompare(token) {
   if (!c9) { $("#view").innerHTML = emptyState("Cloud9 is not present in this dataset."); return; }
   const data = await api("/api/compare", { map: state.map, side: state.side, team_a: state.team, team_b: c9.team_id });
   if (token !== renderToken) return;
+  setSample(data.a.rounds, data.a.casts, data.a.rounds >= 100 ? "high" : data.a.rounds >= 30 ? "medium" : "low", "utility casts");
   const teamName = teamLabel(state.team);
   const zones = data.zones || [];
   const maxpct = Math.max(...zones.flatMap((z) => [z.a, z.b]), 1);
@@ -582,7 +605,7 @@ async function renderCompare(token) {
     ${hero("", boot.maps.find((m) => m.map === state.map)?.label || state.map, state.side,
       `Head to head · ${teamName} vs ${c9.name} · ${state.side === "defender" ? "defence" : "attack"}`,
       `${teamName} vs Cloud9, same map and side`,
-      "Same filters, two teams. Bars are each team's share of utility casts in that zone.")}
+      "Same filters, two teams. Bars are each team's share of utility casts in that zone.", false)}
     <div class="grid two">
       <section class="card panel"><h2>Zone share — utility casts</h2>
         <div class="bars">${zones.map((z) => `
@@ -601,8 +624,8 @@ async function renderCompare(token) {
         <div class="kv">
           <span class="k">Utility casts — ${esc(teamName)}</span><span class="v">${data.a.casts} (${data.a.rounds} rounds)</span>
           <span class="k">Utility casts — ${esc(c9.name)}</span><span class="v">${data.b.casts} (${data.b.rounds} rounds)</span>
-          <span class="k">OP rounds — ${esc(teamName)}</span><span class="v">${data.a.op_rounds}</span>
-          <span class="k">OP rounds — ${esc(c9.name)}</span><span class="v">${data.b.op_rounds}</span>
+          <span class="k">OP rounds — ${esc(teamName)}</span><span class="v">${data.a.op_rounds}${data.a.rounds ? ` (${Math.round(100 * data.a.op_rounds / data.a.rounds)}%)` : ""}</span>
+          <span class="k">OP rounds — ${esc(c9.name)}</span><span class="v">${data.b.op_rounds}${data.b.rounds ? ` (${Math.round(100 * data.b.op_rounds / data.b.rounds)}%)` : ""}</span>
           <span class="k">OP kills — ${esc(teamName)}</span><span class="v">${data.a.op_kills}</span>
           <span class="k">OP kills — ${esc(c9.name)}</span><span class="v">${data.b.op_kills}</span>
         </div>

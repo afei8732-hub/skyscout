@@ -27,7 +27,7 @@ Both were found by running, not by reading. The agent's loop — run, read the t
 
 ### 3. A design decision the AI proposed and the human kept
 
-No Riot map art is used. Instead, site centres are k-means clusters of **real bomb plants**, spawns are the densest bin of buy-end positions, and a point is labelled `A Site` / `A Approach` / `Mid`. It is reproducible, licence-safe, and it generalises to new maps (Corrode, Summit) without hand-digitising polygons. The agent proposed the geometry; the human rejected the first version, which tried to fake official callouts, and kept the honest schematic.
+No Riot map art is used. Instead, site centres are calibrated to public **callout coordinates** (numbers only), each radius is the spread of **real bomb plants** around that anchor, spawns are the densest bin of buy-end positions, and a point is labelled `A Site` / `A Approach` / `Mid`. It is reproducible, licence-safe, and it generalises to new maps (Corrode, Summit) without hand-digitising polygons. The agent proposed the geometry; the human rejected the first version, which tried to fake official callouts with k-means-only labels (they put Lotus A in the wrong place), and kept the calibrated schematic.
 
 ## Where the human stayed in the loop
 

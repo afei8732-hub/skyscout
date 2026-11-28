@@ -16,6 +16,7 @@ from .db import connect
 from .zones import classify, load_mapinfo, load_sites, zone_order
 
 
+# noinspection PyClassHasNoInit
 @dataclass
 class Filters:
     map: str
@@ -123,6 +124,16 @@ def _zone_counts(points: list[tuple[float, float]], sites: list[dict], mapinfo: 
     return [{"zone": z, "n": counter[z], "pct": _pct(counter[z], total)} for z in ordered]
 
 
+def _site_totals(zone_counter: Counter, total: int) -> list[dict]:
+    totals: Counter = Counter()
+    for zone, count in zone_counter.items():
+        letter = zone.split(" ")[0]
+        if letter in {"A", "B", "C", "D"} and zone.endswith(("Site", "Approach")):
+            totals[letter] += count
+    return [{"site": letter, "n": count, "pct": _pct(count, total)}
+            for letter, count in totals.most_common()]
+
+
 def _median(values: list[float]) -> float | None:
     return round(statistics.median(values), 1) if values else None
 
@@ -187,7 +198,7 @@ def heatmap(f: Filters, bins: int = 46) -> dict:
         return {"map": f.map, "label": map_label(f.map), "sites": sites, "mapinfo": mapinfo,
                 "cells": [], "max": 0, "n": 0, "rounds": 0, "zones": [], "abilities": [],
                 "players": [], "agents": [], "sides": [], "timeline": [], "zone_abilities": {},
-                "confidence": "low"}
+                "site_totals": [], "confidence": "low"}
 
     min_x, min_y, max_x, max_y = (mapinfo["min_x"], mapinfo["min_y"], mapinfo["max_x"], mapinfo["max_y"]) if mapinfo else (0, 0, 1, 1)
     span_x, span_y = max(max_x - min_x, 1e-6), max(max_y - min_y, 1e-6)
@@ -233,8 +244,9 @@ def heatmap(f: Filters, bins: int = 46) -> dict:
         "max": max(grid.values()) if grid else 0,
         "n": len(points),
         "rounds": rounds,
-        "zones": [{"zone": z, "n": zone_counter[z], "pct": _pct(zone_counter[z], len(rows))}
-                  for z in zone_order(list(zone_counter))],
+        "zones": [{"zone": z, "n": n, "pct": _pct(n, len(rows))}
+                  for z, n in zone_counter.most_common()],
+        "site_totals": _site_totals(zone_counter, len(rows)),
         "zone_abilities": {
             zone: [{"ability": a, "n": n} for a, n in counter.most_common(3)]
             for zone, counter in zone_abilities.items()
@@ -349,6 +361,7 @@ def operator_profile(f: Filters) -> dict:
             "op_kills": len(kills),
             "kills_per_op_round": round(len(kills) / total_hold_rounds, 2) if total_hold_rounds else 0,
             "median_kill_distance": _median(distances),
+            "median_kill_distance_m": round(_median(distances) / 100, 1) if distances else None,
             "win_rate": win_row,
         },
         "players": [{"key": k, "n": n} for k, n in by_player],
@@ -396,7 +409,7 @@ def attack_sites(f: Filters) -> dict:
         "total": total,
         "sites": [{"site": label, "n": n, "pct": _pct(n, total),
                    "won": won[label], "won_pct": _pct(won[label], n)}
-                  for label, n in sorted(counter.items())],
+                  for label, n in counter.most_common()],
         "confidence": _confidence(total),
     }
 
@@ -509,3 +522,63 @@ def options(f: Filters) -> dict:
     )] if f.team_id else []
     conn.close()
     return {"agents": agents, "abilities": abilities, "players": players}
+
+
+def personnel(f: Filters) -> list[dict]:
+    """Per-player read: main agent, utility zone, Operator usage."""
+    conn = _conn()
+    sites = load_sites(conn, f.map)
+    mapinfo = load_mapinfo(conn, f.map)
+    where, args = _where(f)
+    rows = conn.execute(
+        f"SELECT c.player_id, c.agent, c.x, c.y, c.game_id, c.round_number FROM casts c WHERE {where}", args
+    ).fetchall()
+    names = {}
+    if f.team_id:
+        names = {r["player_id"]: r["player_name"] for r in conn.execute(
+            "SELECT player_id, MAX(player_name) player_name FROM game_players WHERE team_id=? GROUP BY player_id",
+            (f.team_id,))}
+    op_where, op_args = _setup_where(f)
+    op_rows = conn.execute(
+        f"SELECT s.player_id, s.x, s.y, s.game_id, s.round_number FROM setups s "
+        f"WHERE {op_where} AND s.has_operator = 1", op_args,
+    ).fetchall()
+    conn.close()
+
+    casts: dict[str, int] = Counter()
+    agents: dict[str, Counter] = defaultdict(Counter)
+    zones: dict[str, Counter] = defaultdict(Counter)
+    for r in rows:
+        pid = r["player_id"]
+        casts[pid] += 1
+        if r["agent"]:
+            agents[pid][r["agent"]] += 1
+        if r["x"] is not None:
+            zones[pid][classify(r["x"], r["y"], sites, mapinfo)] += 1
+
+    op_rounds: Counter = Counter()
+    op_zones: dict[str, Counter] = defaultdict(Counter)
+    seen: set[tuple] = set()
+    for r in op_rows:
+        pid = r["player_id"]
+        key = (pid, r["game_id"], r["round_number"])
+        if key not in seen:
+            seen.add(key)
+            op_rounds[pid] += 1
+        if r["x"] is not None:
+            op_zones[pid][classify(r["x"], r["y"], sites, mapinfo)] += 1
+
+    result = []
+    for pid, count in casts.most_common(10):
+        zone = zones[pid].most_common(1)
+        result.append({
+            "player_id": pid,
+            "name": names.get(pid, pid),
+            "casts": count,
+            "agent": agents[pid].most_common(1)[0][0] if agents[pid] else None,
+            "zone": zone[0][0] if zone else None,
+            "zone_pct": _pct(zone[0][1], sum(zones[pid].values())) if zone else 0,
+            "op_rounds": op_rounds.get(pid, 0),
+            "op_zone": (op_zones[pid].most_common(1)[0][0] if op_zones.get(pid) else None),
+        })
+    return result

@@ -57,6 +57,12 @@ def test_operator_endpoint(sample_db, monkeypatch):
     assert body["sightlines"]
 
 
+def test_personnel_endpoint(sample_db, monkeypatch):
+    c = client(sample_db, monkeypatch)
+    crew = c.get("/api/personnel", params={"map": "ascent", "team_id": TEAM_A, "side": "attacker"}).json()
+    assert {p["name"] for p in crew} == {"Alpha", "Bravo", "Delta"}
+
+
 def test_compare_and_options(sample_db, monkeypatch):
     c = client(sample_db, monkeypatch)
     assert c.get("/api/compare", params={"map": "ascent", "team_a": TEAM_A, "team_b": TEAM_B}).json()["zones"]

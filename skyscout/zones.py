@@ -10,7 +10,7 @@ import math
 import sqlite3
 from collections import Counter, defaultdict
 
-from .config import SITE_COUNT, SITE_ORDER
+from .config import SITE_ANCHORS, SITE_COUNT, SITE_ORDER
 
 
 def _kmeans(points: list[tuple[float, float]], k: int, iterations: int = 60) -> list[tuple[float, float]]:
@@ -84,6 +84,25 @@ def compute_sites_and_mapinfo(conn: sqlite3.Connection) -> None:
     }
 
     for map_name, points in plants.items():
+        anchors = SITE_ANCHORS.get(map_name)
+        if anchors and len(points) >= 6:
+            buckets: dict[str, list[tuple[float, float]]] = defaultdict(list)
+            for point in points:
+                label = min(anchors, key=lambda letter: math.dist(point, anchors[letter]))
+                buckets[label].append(point)
+            rows = []
+            for site_letter, centre in sorted(anchors.items()):
+                bucket = buckets.get(site_letter, [])
+                if bucket:
+                    distances = sorted(math.dist(p, centre) for p in bucket)
+                    radius = min(1800.0, max(450.0, distances[int(len(distances) * 0.75)] * 1.6))
+                else:
+                    radius = 600.0
+                rows.append((map_name, site_letter, centre[0], centre[1], radius, len(bucket)))
+            conn.executemany(
+                "INSERT OR REPLACE INTO sites(map,label,x,y,radius,n) VALUES (?,?,?,?,?,?)", rows)
+            continue
+
         k = SITE_COUNT.get(map_name, 2)
         if len(points) < k * 8:
             continue
@@ -150,10 +169,10 @@ def classify(x: float, y: float, sites: list[dict], mapinfo: dict | None) -> str
         spawn = (mapinfo.get("att_spawn_x"), mapinfo.get("att_spawn_y"))
         if None not in spawn and math.dist((x, y), spawn) <= diag * 0.14:
             return "Attacker Spawn"
-        if math.dist((x, y), (cx, cy)) <= diag * 0.16:
-            return "Mid"
         if distance <= radius * 2.9:
             return f"{nearest['label']} Approach"
+        if math.dist((x, y), (cx, cy)) <= diag * 0.16:
+            return "Mid"
     return "Rotate / Other"
 
 

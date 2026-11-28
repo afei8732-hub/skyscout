@@ -47,22 +47,40 @@ SITE_COUNT = {
     "summit": 2,
 }
 
-# How site clusters are mapped to A/B/C letters, keyed by a sort rule.
-# Cluster centroids are ordered by the value of the rule; first = A.
-# Calibrated against the real data (see scripts/plot_sites.py).
+# Site centre anchors in game-world units. These are the "Site" callout
+# locations from public map metadata (valorant-api.com), used only to label the
+# site clusters that SkyScout derives from real bomb plants. Coordinates only;
+# no map art is used or redistributed.
+SITE_ANCHORS = {
+    "ascent": {"A": (6153.6, -6626.2), "B": (-2344.1, -7548.5)},
+    "bind": {"A": (10747.9, 2664.4), "B": (11108.1, -4831.5)},
+    "breeze": {"A": (4825.0, 6325.0), "B": (6450.0, -5650.0)},
+    "corrode": {"A": (3458.3, -1824.5), "B": (-2716.7, -1174.5)},
+    "fracture": {"A": (8125.8, 3373.8), "B": (8178.0, -5942.0)},
+    "haven": {"A": (6309.3, -9225.7), "B": (1884.7, -9231.3), "C": (-2378.1, -9010.6)},
+    "icebox": {"A": (-6400.0, 3200.0), "B": (1725.0, 2575.0)},
+    "lotus": {"A": (7735.5, 5557.3), "B": (6368.0, 668.2), "C": (6676.7, -4265.9)},
+    "pearl": {"A": (6613.8, 5569.5), "B": (5800.0, -2850.0)},
+    "split": {"A": (6588.7, -6761.1), "B": (-2167.2, -6264.8)},
+    "sunset": {"A": (1000.0, 3200.0), "B": (-600.0, -5850.0)},
+    "abyss": {"A": (4300.0, -200.0), "B": (-4425.0, -1175.0)},
+    "summit": {"A": (7675.0, 11600.0), "B": (8550.0, 1375.0)},
+}
+
+# Fallback ordering if a map has no anchors: (axis, descending).
 SITE_ORDER = {
-    "ascent": ("x", True),     # A east
-    "bind": ("x", False),      # A west
-    "breeze": ("x", False),
+    "ascent": ("x", True),
+    "bind": ("y", True),
+    "breeze": ("x", True),
     "corrode": ("x", True),
-    "fracture": ("x", True),
-    "haven": ("x", True),      # A east, C west
+    "fracture": ("y", True),
+    "haven": ("x", True),
     "icebox": ("x", False),
-    "lotus": ("x", True),
-    "pearl": ("x", True),
-    "split": ("y", True),
+    "lotus": ("y", True),
+    "pearl": ("y", True),
+    "split": ("x", True),
     "sunset": ("x", True),
-    "abyss": ("y", True),
+    "abyss": ("x", True),
     "summit": ("x", True),
 }
 

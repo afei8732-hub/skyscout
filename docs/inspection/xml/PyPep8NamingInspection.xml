@@ -1,0 +1,14 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/scripts/inspection_summary.py</file>
+  <line>6</line>
+  <module>cloud9-2026</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/scripts/inspection_summary.py" />
+  <problem_class id="PyPep8NamingInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">PEP 8 naming convention violation</problem_class>
+  <description>CamelCase variable imported as constant</description>
+  <highlighted_element>ET</highlighted_element>
+  <language>Python</language>
+  <offset>32</offset>
+  <length>2</length>
+</problem>
+</problems>
