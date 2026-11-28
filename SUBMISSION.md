@@ -3,8 +3,8 @@
 **Category:** Category 1 (VAL/GC) — VALORANT Tactical Scouting, Utility Placement & Operator Profiler
 **Tagline:** One page of answers before the match.
 
-**Repo:** `<YOUR GITHUB URL>`
-**Video:** `<YOUR YOUTUBE URL>`
+**Repo:** <https://github.com/afei8732-hub/skyscout>
+**Video:** <https://youtu.be/hAomJpkcUsA> (2:12, public)
 **Working project:** judge-accessible build — clone the repo and follow the two-command Quick start; the app runs entirely on `127.0.0.1` with the official GRID data.
 
 ---

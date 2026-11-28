@@ -4,6 +4,8 @@
 
 ![SkyScout dossier](docs/screenshot-dossier-full.png)
 
+**Demo video (2:12):** <https://youtu.be/hAomJpkcUsA> · **Repo:** <https://github.com/afei8732-hub/skyscout>
+
 ---
 
 ## The problem

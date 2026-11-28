@@ -1,6 +1,11 @@
-# SkyScout — demo video script (2:45)
+# SkyScout — demo video script
 
-Target: **2:15–2:50**, 1920×1080, 30 fps, H.264 MP4, public on YouTube.
+**Final cut:** 2:12 (131.8 s), 1920×1080, 30 fps, H.264 MP4, public on YouTube
+(<https://youtu.be/hAomJpkcUsA>). English voice-over (edge-tts `en-US-GuyNeural`)
+with burned-in captions. The same cut is `docs/media/skyscout-demo.mp4`.
+
+The original target was 2:15–2:50; the walkthrough below is the shot list the
+recorded cut follows.
 Demo run: **Sentinels · Pearl · Defence · All events · All patches**.
 Tone: calm, precise, coach-to-coach. No hype voice.
 
