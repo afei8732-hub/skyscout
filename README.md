@@ -108,7 +108,7 @@ Coverage includes the round-number trap, site derivation and labelling, every an
 
 - Match data: **official esports data from GRID**, © GRID eSports GmbH and Riot Games, Inc., distributed by Cloud9 for this hackathon under a proprietary licence. It is used only to build and demonstrate this project, is **never committed**, and is never redistributed. See the starter repo's `LICENSE.md`.
 - The app reads the data locally. There is no telemetry, no external API call, no upload. The only outbound requests in the repo are the documented `git clone` of the official dataset.
-- Code: MIT (see [`LICENSE`](LICENSE)). GRID data is not covered by that licence.
+- Code: MIT (see [`LICENSE`](LICENSE)). GRID data is not covered by that licence (see [`NOTICE`](NOTICE)).
 
 ## Limitations
 

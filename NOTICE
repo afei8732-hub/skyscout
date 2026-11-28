@@ -1,0 +1,8 @@
+SkyScout
+========
+
+The MIT licence in LICENSE covers the SkyScout source code only.
+
+It does NOT cover the GRID esports data. That data is proprietary, is not
+included in this repository, and is governed by the Sky's The Limit 2026 data
+licence (see the official starter repository's LICENSE.md).
